@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Você é...</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #fbc2eb 100%);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    padding: 20px;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 40px 35px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.6s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    color: #444;
+    font-size: 22px;
+    margin-bottom: 25px;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 2px solid #eee;
+    font-size: 16px;
+    margin-bottom: 20px;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  input[type="text"]:focus {
+    border-color: #fbc2eb;
+  }
+
+  button {
+    background: linear-gradient(135deg, #ff9a9e, #fbc2eb);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(251, 194, 235, 0.5);
+  }
+
+  button:active {
+    transform: translateY(0);
+  }
+
+  .resultado {
+    font-size: 26px;
+    font-weight: bold;
+    color: #d6336c;
+    margin-top: 10px;
+    animation: pop 0.5s ease;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0.7); opacity: 0; }
+    70% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .emoji {
+    font-size: 50px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .hidden {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+  <div class="card" id="etapaNome">
+    <h1>Digite seu nome</h1>
+    <input type="text" id="nomeInput" placeholder="Seu nome aqui..." maxlength="30">
+    <br>
+    <button onclick="mostrarResultado()">Continuar</button>
+  </div>
+
+  <div class="card hidden" id="etapaResultado">
+    <span class="emoji">✨</span>
+    <div class="resultado" id="mensagemFinal"></div>
+  </div>
+
+  <script>
+    function mostrarResultado() {
+      const nomeInput = document.getElementById('nomeInput');
+      const nome = nomeInput.value.trim();
+
+      if (nome === "") {
+        nomeInput.style.borderColor = "#ff6b6b";
+        nomeInput.placeholder = "Digite seu nome primeiro!";
+        return;
+      }
+
+      document.getElementById('mensagemFinal').textContent = nome + ", você é GAY!";
+      document.getElementById('etapaNome').classList.add('hidden');
+      document.getElementById('etapaResultado').classList.remove('hidden');
+    }
+
+    document.getElementById('nomeInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        mostrarResultado();
+      }
+    });
+  </script>
+
+</body>
+</html>
